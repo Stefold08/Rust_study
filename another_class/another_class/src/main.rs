@@ -6,6 +6,8 @@ fn main() {
     function_matematic(5);
 
     measurement(5, 'h');
+
+    addiction(12, 5);
 }
 
 fn another_class(){
@@ -18,4 +20,9 @@ fn function_matematic(x: i32){
 
 fn measurement(value: i32, unit_label: char){
     println!("The measurement is: {value}{unit_label}");
+}
+
+fn addiction(x: i32, y: i32){
+    let tot = x + y;
+    println!("the addiction of the two number is: {tot}")
 }
