@@ -1,28 +1,9 @@
 fn main() {
-    println!("Hello, world!");
+    let x = plus_one(5);
 
-    another_class();
-
-    function_matematic(5);
-
-    measurement(5, 'h');
-
-    addiction(12, 5);
+    println!("The value of x is: {x}");
 }
 
-fn another_class(){
-    println!("World, Hello!");
-}
-
-fn function_matematic(x: i32){
-    println!("The value of x is {x}");
-}
-
-fn measurement(value: i32, unit_label: char){
-    println!("The measurement is: {value}{unit_label}");
-}
-
-fn addiction(x: i32, y: i32){
-    let tot = x + y;
-    println!("the addiction of the two number is: {tot}")
+fn plus_one(x: i32) -> i32 {
+    x + 1
 }
