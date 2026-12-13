@@ -1,4 +1,4 @@
-use std::io;
+use std::io::{self, Write};
 
 fn main() {
     menu();
@@ -35,13 +35,15 @@ fn menu(){
 }
 
 fn addiction(){
-    println!("insert the first number to be addictioned: ");
+    print!("insert the first number to be addictioned: ");
     let mut x = String::new();
+    io::stdout().flush().unwrap();
     io::stdin()
         .read_line(&mut x)
         .expect("Error to reed the line");
-    println!("insert the second number to be addioctionated to the second");
+    print!("insert the second number to be addioctionated to the second: ");
     let mut y = String::new();
+    io::stdout().flush().unwrap();
     io::stdin()
         .read_line(&mut y)
         .expect("Error to reed the line");
