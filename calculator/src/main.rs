@@ -24,7 +24,7 @@ fn main() {
    }else if number == 3{
     divition();
    }else if number == 4{
-
+    moltiplication();
    }else if number == 0{
     println!("Good bye!");
     return;
@@ -103,5 +103,26 @@ fn divition(){
     let num2: i32 = y.trim().parse().expect("Please insert a valid number");
 
     let total = num1 / num2;
-    println!("the total of the operation is :{}", total);
+    println!("the total of the operation is: {}", total);
+}
+
+fn moltiplication(){
+    print!("Insert the first number: ");
+    let mut x = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut x)
+        .expect("Error to read the line");
+    print!("insert the second value: ");
+    let mut y = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut y)
+        .expect("Error to read the line");
+
+    let num1: i32 = x.trim().parse().expect("Please insert a valid number");
+    let num2: i32 = y.trim().parse().expect("Please insert a valid number");
+
+    let total = num1 * num2;
+    println!("the total of the operation is: {}", total);
 }
