@@ -19,18 +19,26 @@ fn main() {
 
    if number == 1{
     addiction();
+   }else if number == 2{
+    subtraction();
+   }else if number == 3{
+
+   }else if number == 4{
+
    }else if number == 0{
-    
+    println!("Good bye!");
+    return;
    }
  
 }
 
 fn menu(){
     println!("Menu calculator");
-    println!("1) addiction");
-    println!("2) subtraction");
-    println!("3) divition");
-    println!("4) moltiplication");
+    println!("1) Addiction");
+    println!("2) Subtraction");
+    println!("3) Divition");
+    println!("4) Moltiplication");
+    println!("0) Quit");
     println!("Choice: ");
 }
 
@@ -54,4 +62,27 @@ fn addiction(){
     let total = num1 + num2;
 
     println!("the addiction of the two number is: {}", total);
+}
+
+fn subtraction(){
+    print!("insert the first number: ");
+    let mut x = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut x)
+        .expect("Error to read the line");
+    print!("insert the second number to be subtracted to the first: ");
+    let mut y = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut y)
+        .expect("Error to read the line");
+
+    let num1: i32 = x.trim().parse().expect("Please insert a valid number");
+    let num2: i32 = y.trim().parse().expect("Please insert a valid number");
+    
+    let total = num1 - num2;
+    println!("the total of the operation is: {}", total);
+    
+
 }
