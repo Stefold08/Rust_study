@@ -18,14 +18,19 @@ fn main() {
     };
 
    if number == 1{
+    println!("addiction function");
     addiction();
    }else if number == 2{
+    println!("subtraction function");
     subtraction();
    }else if number == 3{
+    println!("divition function");
     divition();
    }else if number == 4{
+    println!("moltiplication function");
     moltiplication();
    }else if number == 5{
+    println!("percent function");
     percent();
    }else if number == 0{
     println!("Good bye");
