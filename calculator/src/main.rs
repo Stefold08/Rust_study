@@ -125,22 +125,32 @@ fn divition(){
 }
 
 fn moltiplication(){
-    print!("Insert the first number: ");
+    print!("insert how many numbers you want to operate: ");
+    let mut many = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut many)
+        .expect("Error to read the line");
+    let many1: i32 = many.trim().parse().expect("Please insert a valid number");
+
+    print!("insert the first number: ");
     let mut x = String::new();
     io::stdout().flush().unwrap();
     io::stdin()
         .read_line(&mut x)
         .expect("Error to read the line");
-    print!("insert the second value: ");
-    let mut y = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut y)
-        .expect("Error to read the line");
+    let mut total: i32 = x.trim().parse().expect("Please insert a valid number");
 
-    let num1: i32 = x.trim().parse().expect("Please insert a valid number");
-    let num2: i32 = y.trim().parse().expect("Please insert a valid number");
+    for _i in 1 .. many1{
+        print!("insert the number to moltiplicate: ");
+        let mut y = String::new();
+        io::stdout().flush().unwrap();
+        io::stdin()
+            .read_line(&mut y)
+            .expect("Error to read the line");
+        let num: i32 = y.trim().parse().expect("Please insert a valid number");
+        total *= num;
+    }
 
-    let total = num1 * num2;
-    println!("the total of the operation is: {}", total);
+    println!("tThe total of the operation is: {}", total);
 }
