@@ -43,25 +43,30 @@ fn menu(){
 }
 
 fn addiction(){
-    print!("insert the first number to be addictioned: ");
-    let mut x = String::new();
+    print!("insert how many number you whant to operate: ");
+    let mut many = String::new();
     io::stdout().flush().unwrap();
     io::stdin()
-        .read_line(&mut x)
-        .expect("Error to reed the line");
-    print!("insert the second number to be addioctionated to the second: ");
-    let mut y = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut y)
-        .expect("Error to reed the line");
+        .read_line(&mut many)
+        .expect("Error to read the line");
+    let many1: i32 = many.trim().parse().expect("Please insert a valid number");
 
-    let num1: i32 = x.trim().parse().expect("Please insert a valid number");
-    let num2: i32 = y.trim().parse().expect("Please insert a valid number");
+    let mut total: i32 = 0;
 
-    let total = num1 + num2;
+    for _i in 1 .. many1 + 1{
 
-    println!("the addiction of the two number is: {}", total);
+        print!("insert the number: ");
+        let mut x = String::new();
+        io::stdout().flush().unwrap();
+        io::stdin()
+            .read_line(&mut x)
+            .expect("Error to reed the line");
+        let num: i32 = x.trim().parse().expect("Please insert a valid number");
+        total += num;
+    }
+    
+    println!("the addiction of the number is: {}", total);
+
 }
 
 fn subtraction(){
