@@ -25,22 +25,25 @@ fn main() {
     divition();
    }else if number == 4{
     moltiplication();
+   }else if number == 5{
+    percent();
    }else if number == 0{
-    println!("Good bye!");
+    println!("Good bye");
     return;
    }
  
 }
 
 fn menu(){
-    println!("=== Menu calculator ===");
-    println!("= 1) Addiction        =");
-    println!("= 2) Subtraction      =");
-    println!("= 3) Divition         =");
-    println!("= 4) Moltiplication   =");
-    println!("=======================");
-    println!("= 0) Quit             =");
-    println!("=======================");
+    println!("==== Menu Calculator ====");
+    println!("= 1) Addiction          =");
+    println!("= 2) Subtraction        =");
+    println!("= 3) Divition           =");
+    println!("= 4) Moltiplication     =");
+    println!("= 5) percent of a value =");
+    println!("=========================");
+    println!("= 0) Quit               =");
+    println!("=========================");
     println!("Choice: ");
 }
 
@@ -153,4 +156,30 @@ fn moltiplication(){
     }
 
     println!("tThe total of the operation is: {}", total);
+}
+
+fn percent(){
+    print!("insert the first number: ");
+    let mut x = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut x)
+        .expect("Error to read the line");
+    let x1: f64 = x.trim().parse().expect("Please insert a valid number");
+
+    print!("insert the percent(whitout the % simble)");
+    let mut y = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut y)
+        .expect("Error to read the line");
+    let y1: f64 = y.trim().parse().expect("Please insert a valid number");
+
+    if y1 == 0.0{
+        println!("the number can't be 0!!");
+    }else{
+        let pct = (x1 * y1) / 100.0;
+        println!("{}% is the percentege of {}", pct, x1);
+    }
+
 }
