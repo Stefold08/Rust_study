@@ -33,12 +33,14 @@ fn main() {
 }
 
 fn menu(){
-    println!("Menu calculator");
-    println!("1) Addiction");
-    println!("2) Subtraction");
-    println!("3) Divition");
-    println!("4) Moltiplication");
-    println!("0) Quit");
+    println!("=== Menu calculator ===");
+    println!("= 1) Addiction        =");
+    println!("= 2) Subtraction      =");
+    println!("= 3) Divition         =");
+    println!("= 4) Moltiplication   =");
+    println!("=======================");
+    println!("= 0) Quit             =");
+    println!("=======================");
     println!("Choice: ");
 }
 
@@ -70,23 +72,34 @@ fn addiction(){
 }
 
 fn subtraction(){
+    print!("insert how many numbers you want to operate: ");
+    let mut many = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut many)
+        .expect("Error to read the line");
+    let many1: i32 = many.trim().parse().expect("Please insert a valid number");
+
     print!("insert the first number: ");
     let mut x = String::new();
     io::stdout().flush().unwrap();
     io::stdin()
         .read_line(&mut x)
         .expect("Error to read the line");
-    print!("insert the second number to be subtracted to the first: ");
-    let mut y = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut y)
-        .expect("Error to read the line");
+    let mut total: i32 = x.trim().parse().expect("Please insert a valid number");
 
-    let num1: i32 = x.trim().parse().expect("Please insert a valid number");
-    let num2: i32 = y.trim().parse().expect("Please insert a valid number");
-    
-    let total = num1 - num2;
+    for _ in 1 .. many1 + 1{
+        print!("insert a number to subtract: ");
+        let mut y = String::new();
+        io::stdout().flush().unwrap();
+        io::stdin()
+            .read_line(&mut y)
+            .expect("Error to read the line");
+
+        let num: i32 = y.trim().parse().expect("Please insert a valid number");
+        total -= num;
+    }
+
     println!("the total of the operation is: {}", total);
 }
 
