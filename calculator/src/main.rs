@@ -17,38 +17,41 @@ fn main() {
         }
     };
 
-   if number == 1{
-    println!("addiction function");
-    addiction();
-   }else if number == 2{
-    println!("subtraction function");
-    subtraction();
-   }else if number == 3{
-    println!("divition function");
-    divition();
-   }else if number == 4{
-    println!("moltiplication function");
-    moltiplication();
-   }else if number == 5{
-    println!("percent function");
-    percent();
-   }else if number == 0{
-    println!("Good bye");
-    return;
-   }
+    if number == 1{
+        println!("addiction function");
+        addiction();
+    }else if number == 2{
+        println!("subtraction function");
+        subtraction();
+    }else if number == 3{
+        println!("divition function");
+        divition();
+    }else if number == 4{
+        println!("moltiplication function");
+        moltiplication();
+    }else if number == 5{
+        println!("percent function");
+        percent();
+    }else if number == 6{
+        point();
+    }else if number == 0{
+        println!("Good bye");
+        return;
+    }
  
 }
 
 fn menu(){
-    println!("==== Menu Calculator ====");
-    println!("= 1) Addiction          =");
-    println!("= 2) Subtraction        =");
-    println!("= 3) Divition           =");
-    println!("= 4) Moltiplication     =");
-    println!("= 5) percent of a value =");
-    println!("=========================");
-    println!("= 0) Quit               =");
-    println!("=========================");
+    println!("====== Menu Calculator ======");
+    println!("= 1) Addiction              =");
+    println!("= 2) Subtraction            =");
+    println!("= 3) Divition               =");
+    println!("= 4) Moltiplication         =");
+    println!("= 5) percent of a value     =");
+    println!("= 6) distance of two point  =");
+    println!("=============================");
+    println!("= 0) Quit                   =");
+    println!("=============================");
     println!("Choice: ");
 }
 
@@ -187,4 +190,50 @@ fn percent(){
         println!("{}% is the percentege of {}", pct, x1);
     }
 
+}
+
+fn point(){
+    print!("Insert the x of the first point: ");
+    let mut xx = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut xx)
+        .expect("Error to read the line");
+    let xx1: f64 = xx.trim().parse().expect("Please insert a valid number");
+
+    print!("Isenrt the y of te First point: ");
+    let mut yy = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut yy)
+        .expect("Error to read the line");
+    let yy1: f64 = yy.trim().parse().expect("Please insert a valid number");
+
+    print!("insert the x of the second point: ");
+    let mut x = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut x)
+        .expect("Error to read the line");
+    let x2: f64 = x.trim().parse().expect("Please insert a valid number");
+
+    print!("isert the y of the second point: ");
+    let mut y = String::new();
+    io::stdout().flush().unwrap();
+    io::stdin()
+        .read_line(&mut y)
+        .expect("Error to read the line");
+    let y2: f64 = y.trim().parse().expect("Please insert a valid number");
+
+    let dx = x2 - xx1;
+    let dy = y2 - yy1;
+
+    let first = dx.powi(2);
+    let second = dy.powi(2);
+
+    let tot = first + second;
+
+    let distance = tot.sqrt();
+
+    println!("the distance of the two point is: {}", distance)
 }
