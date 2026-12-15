@@ -192,38 +192,11 @@ fn percent(){
 
 }
 
-fn point(){
-    print!("Insert the x of the first point: ");
-    let mut xx = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut xx)
-        .expect("Error to read the line");
-    let xx1: f64 = xx.trim().parse().expect("Please insert a valid number");
-
-    print!("Isenrt the y of te First point: ");
-    let mut yy = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut yy)
-        .expect("Error to read the line");
-    let yy1: f64 = yy.trim().parse().expect("Please insert a valid number");
-
-    print!("insert the x of the second point: ");
-    let mut x = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut x)
-        .expect("Error to read the line");
-    let x2: f64 = x.trim().parse().expect("Please insert a valid number");
-
-    print!("isert the y of the second point: ");
-    let mut y = String::new();
-    io::stdout().flush().unwrap();
-    io::stdin()
-        .read_line(&mut y)
-        .expect("Error to read the line");
-    let y2: f64 = y.trim().parse().expect("Please insert a valid number");
+fn point() {
+    let xx1 = read_number("Insert the x of the first point: ");
+    let yy1 = read_number("Insert the y of the first point: ");
+    let x2 = read_number("Insert the x of the second point: ");
+    let y2 = read_number("Insert the y of the second point: ");
 
     let dx = x2 - xx1;
     let dy = y2 - yy1;
@@ -233,7 +206,19 @@ fn point(){
 
     let tot = first + second;
 
-    let distance = tot.sqrt();
+    let distanza = tot.sqrt();
 
-    println!("the distance of the two point is: {}", distance)
+    println!("the distance of the two points is: {}", distanza);
+}
+
+fn read_number(message: &str) -> f64{
+    print!("{}", message);
+    io::stdout().flush().unwrap();
+
+    let mut text = String::new();
+    io::stdin()
+        .read_line(&mut text)
+        .expect("Error to read the line");
+
+    text.trim().parse().expect("Please insert a valid number")
 }
