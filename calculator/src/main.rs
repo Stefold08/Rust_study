@@ -42,6 +42,10 @@ fn main() {
                 println!("distance function");
                 point();
             }
+            7 =>{
+                println!("Average of some number");
+                average();
+            }
             0 => {
                 println!("Good bye");
                 break;
@@ -61,6 +65,7 @@ fn menu(){
     println!("= 4) Moltiplication         =");
     println!("= 5) percent of a value     =");
     println!("= 6) distance of two point  =");
+    println!("= 7) average                =");
     println!("=============================");
     println!("= 0) Quit                   =");
     println!("=============================");
@@ -197,7 +202,18 @@ fn point() {
     println!("the distance of the two points is: {}", distanza);
 }
 
-fn read_number(message: &str) -> f64{
+fn average(){
+    let mut numeri = Vec::new();
+
+    while let Some(n) = read_num_or_stop("Insert the number, or press 'q' to stop:") {
+        numeri.push(n);
+    }
+    
+    let media = numeri.iter().sum::<f64>() / numeri.len() as f64;
+    println!("the average is: {}", media);
+}
+
+fn read_number(message: &str) -> f64 {
     print!("{}", message);
     io::stdout().flush().unwrap();
 
@@ -207,4 +223,17 @@ fn read_number(message: &str) -> f64{
         .expect("Error to read the line");
 
     text.trim().parse().expect("Please insert a valid number")
+}
+
+fn read_num_or_stop(message: &str) -> Option<f64> {
+    print!("{}", message);
+    io::stdout().flush().unwrap();
+
+    let mut text = String::new();
+    io::stdin()
+        .read_line(&mut text)
+        .expect("IO error");
+
+    if text.trim().chars().next() == Some('q') { None }
+    else { Some(text.trim().parse().expect("Invalid number")) }
 }
