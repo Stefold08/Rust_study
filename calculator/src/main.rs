@@ -12,39 +12,43 @@ fn main() {
         let number: i32 = match scelta.trim().parse() {
             Ok(n) => n,
             Err(_) => {
-                println!("you didn't insert a valid number");
+                println!("Invalid Input");
                 continue;
             }
         };
 
         match number {
             1 => {
-                println!("addition function");
+                println!("Adding");
                 addiction();
             }
             2 => {
-                println!("subtraction function");
+                println!("subtraction");
                 subtraction();
             }
             3 => {
-                println!("division function");
+                println!("division");
                 divition();
             }
             4 => {
-                println!("multiplication function");
+                println!("multiplication");
                 moltiplication();
             }
             5 => {
-                println!("percent function");
+                println!("percent of a number");
                 percent();
             }
             6 => {
-                println!("distance function");
+                println!("distance of two point of Cartesian plane ");
                 point();
             }
             7 =>{
-                println!("Average of some number");
+                println!("Average of number");
                 average();
+            }
+            8 =>{
+                println!("Eqation of second grade");
+                equation();
             }
             0 => {
                 println!("Good bye");
@@ -66,10 +70,12 @@ fn menu(){
     println!("= 5) percent of a value     =");
     println!("= 6) distance of two point  =");
     println!("= 7) average                =");
+    println!("= 8) eqation of 2° grade    =");
     println!("=============================");
     println!("= 0) Quit                   =");
     println!("=============================");
     println!("Choice: ");
+
 }
 
 fn addiction(){
@@ -212,6 +218,28 @@ fn average(){
     let media = numeri.iter().sum::<f64>() / numeri.len() as f64;
     println!("the average is: {}", media);
 }
+
+fn equation(){
+    let a = read_number("Insert the A of the eqation: ");
+    let b = read_number("Insert the B of the eqation: ");
+    let c = read_number("Insert the C of the eqation: ");
+
+    let delta = b * b - 4.0 * a * c;
+
+    if delta < 0.0 || delta == 0.0{
+        println!("the eqation is invalid.");
+    }else{
+        let sqrt = delta.sqrt();
+        let x1 = (-b - sqrt) / (2.0 * a);
+        let x2 = (-b + sqrt) / (2.0 * a);
+        Some((x1, x2));
+    }
+}
+
+
+
+
+
 
 fn read_number(message: &str) -> f64 {
     print!("{}", message);
