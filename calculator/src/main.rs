@@ -50,6 +50,10 @@ fn main() {
                 println!("Eqation of second grade");
                 equation();
             }
+            9 =>{
+                println!("Law of cosines");
+                cosines();
+            }
             0 => {
                 println!("Good bye");
                 break;
@@ -71,6 +75,7 @@ fn menu(){
     println!("= 6) distance of two point  =");
     println!("= 7) average                =");
     println!("= 8) eqation of 2° grade    =");
+    println!("= 9) law of cosines.        =");
     println!("=============================");
     println!("= 0) Quit                   =");
     println!("=============================");
@@ -234,6 +239,14 @@ fn equation(){
         let x2 = (-b + sqrt) / (2.0 * a);
         Some((x1, x2));
     }
+}
+
+fn cosines(){
+    let a = read_number("Isert the first value: ");
+    let b = read_number("Insert the second value");
+    let angle_degrees = read_number("Insert the angle degrees: ");
+    let c = (a.powi(2) + b.powi(2) - 2.0 * a * b * angle_degrees.to_radians().cos()).sqrt();
+    println!("side C is: {}", c);
 }
 
 
